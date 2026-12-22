@@ -132,6 +132,5 @@ model Peran {
   urutan    Int     @default(0)
   film      Film    @relation(fields: [filmId], references: [id], onDelete: Cascade)
   pemeran   Pemeran @relation(fields: [pemeranId], references: [id], onDelete: Cascade)
-
   @@id([filmId, pemeranId])
 }
