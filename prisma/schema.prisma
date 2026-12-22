@@ -75,3 +75,63 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
+
+
+//nanas//
+enum StatusFilm {
+  DRAFT
+  TERBIT
+}
+
+model Genre {
+  id        Int      @id @default(autoincrement())
+  nama      String   @unique
+  slug      String   @unique
+  film      Film[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model Film {
+  id          Int        @id @default(autoincrement())
+  tmdbId      Int?       @unique
+  judul       String
+  slug        String     @unique
+  sinopsis    String
+  tahun       Int
+  durasiMenit Int
+  ratingTmdb  Float?
+  posterUrl   String?
+  posterPath  String?
+  backdropUrl String?
+  trailerKey  String?
+  status      StatusFilm @default(DRAFT)
+  genreId     Int
+  genre       Genre      @relation(fields: [genreId], references: [id], onDelete: Restrict)
+  peran       Peran[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([genreId])
+}
+
+model Pemeran {
+  id        Int      @id @default(autoincrement())
+  tmdbId    Int?     @unique
+  nama      String
+  slug      String   @unique
+  fotoUrl   String?
+  peran     Peran[]
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model Peran {
+  filmId    Int
+  pemeranId Int
+  karakter  String
+  urutan    Int     @default(0)
+  film      Film    @relation(fields: [filmId], references: [id], onDelete: Cascade)
+  pemeran   Pemeran @relation(fields: [pemeranId], references: [id], onDelete: Cascade)
+
+  @@id([filmId, pemeranId])
+}
