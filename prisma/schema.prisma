@@ -111,6 +111,7 @@ model Film {
   genre       Genre      @relation(fields: [genreId], references: [id], onDelete: Restrict)
   peran       Peran[]
   watchlist   Watchlist[]
+  koleksi     KoleksiFilm[]
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 
@@ -146,5 +147,28 @@ model Watchlist {
   film      Film     @relation(fields: [filmId], references: [id], onDelete: Cascade)
 
   @@id([userId, filmId])
+  @@index([filmId])
+}
+
+// Koleksi kurasi, misalnya "Other Worlds".
+model Koleksi {
+  id        Int           @id @default(autoincrement())
+  judul     String
+  slug      String        @unique
+  deskripsi String?
+  film      KoleksiFilm[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+// Penghubung Koleksi dan Film, dengan urutan tampil.
+model KoleksiFilm {
+  koleksiId Int
+  filmId    Int
+  urutan    Int     @default(0)
+  koleksi   Koleksi @relation(fields: [koleksiId], references: [id], onDelete: Cascade)
+  film      Film    @relation(fields: [filmId], references: [id], onDelete: Cascade)
+
+  @@id([koleksiId, filmId])
   @@index([filmId])
 }
