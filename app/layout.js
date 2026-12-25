@@ -1,4 +1,5 @@
 import { Bebas_Neue, Inter } from "next/font/google";
+import { Notifikasi } from "@/components/umum/notifikasi";
 import "./globals.css";
 
 // Inter untuk teks, Bebas Neue untuk logo dan judul film.
@@ -13,7 +14,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${bebas.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">{children}</body>
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        {children}
+        <Notifikasi />
+      </body>
     </html>
   );
 }
