@@ -23,6 +23,7 @@ model User {
   role          String   @default("user")
   sessions      Session[]
   accounts      Account[]
+  watchlist     Watchlist[]
 
   @@unique([email])
   @@map("user")
@@ -109,6 +110,8 @@ model Film {
   genreId     Int
   genre       Genre      @relation(fields: [genreId], references: [id], onDelete: Restrict)
   peran       Peran[]
+  watchlist   Watchlist[]
+  koleksi     KoleksiFilm[]
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 
@@ -133,4 +136,39 @@ model Peran {
   film      Film    @relation(fields: [filmId], references: [id], onDelete: Cascade)
   pemeran   Pemeran @relation(fields: [pemeranId], references: [id], onDelete: Cascade)
   @@id([filmId, pemeranId])
+}
+
+// Film yang disimpan user untuk ditonton nanti.
+model Watchlist {
+  userId    String
+  filmId    Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  film      Film     @relation(fields: [filmId], references: [id], onDelete: Cascade)
+
+  @@id([userId, filmId])
+  @@index([filmId])
+}
+
+// Koleksi kurasi, misalnya "Other Worlds".
+model Koleksi {
+  id        Int           @id @default(autoincrement())
+  judul     String
+  slug      String        @unique
+  deskripsi String?
+  film      KoleksiFilm[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+// Penghubung Koleksi dan Film, dengan urutan tampil.
+model KoleksiFilm {
+  koleksiId Int
+  filmId    Int
+  urutan    Int     @default(0)
+  koleksi   Koleksi @relation(fields: [koleksiId], references: [id], onDelete: Cascade)
+  film      Film    @relation(fields: [filmId], references: [id], onDelete: Cascade)
+
+  @@id([koleksiId, filmId])
+  @@index([filmId])
 }
