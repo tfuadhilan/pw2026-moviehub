@@ -1,11 +1,7 @@
-import { FormAkun } from "@/components/akun/form-akun";
+import { HalamanAkun } from "@/components/akun/halaman-akun";
 
-export const metadata = { title: "Daftar | MovieHub" };
+export const metadata = { title: "Create an account | MovieHub" };
 
 export default function HalamanRegister() {
-  return (
-    <main className="flex flex-1 items-center justify-center p-4">
-      <FormAkun mode="daftar" />
-    </main>
-  );
+  return <HalamanAkun mode="daftar" gambar="/gambar/daftar.jpg" baris1="Find your" baris2="next obsession." />;
 }
