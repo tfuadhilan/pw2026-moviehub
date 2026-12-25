@@ -1,11 +1,7 @@
-import { FormAkun } from "@/components/akun/form-akun";
+import { HalamanAkun } from "@/components/akun/halaman-akun";
 
-export const metadata = { title: "Masuk | MovieHub" };
+export const metadata = { title: "Sign in | MovieHub" };
 
 export default function HalamanLogin() {
-  return (
-    <main className="flex flex-1 items-center justify-center p-4">
-      <FormAkun mode="masuk" />
-    </main>
-  );
+  return <HalamanAkun mode="masuk" gambar="/gambar/masuk.jpg" baris1="The world" baris2="goes dark." />;
 }
