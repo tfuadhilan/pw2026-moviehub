@@ -108,7 +108,7 @@ export function Tabel({ kolom, total, page, children }) {
                     <tbody>{children}</tbody>      
                     </table>      
                     <div className="flex items-center justify-between px-4 py-3 text-xs text-muted-foreground">        
-                <span>{awal > total ? `No entries on page ${page}` : `Showing ${awal}–${akhir} of ${total}`}</span>        \
+                <span>{awal > total ? `No entries on page ${page}` : `Showing ${awal}–${akhir} of ${total}`}</span>        
                 <div className="flex items-center gap-2">          
                     <Button variant="outline" size="icon" aria-label="Previous page" disabled={page <= 1} onClick={() => ubah("halaman", String(page - 1))}>            
                         <ChevronLeft />          
@@ -137,7 +137,7 @@ export function MemuatTabel() {
 export function Lencana({ positif, children }) {  
     return (    
     <span      
-    className={`rounded-full px-2.5 py-1 text-xs font-medium ${positif ? "bg-[#10261f] text-positif" : "bg-secondary textprimary"}`}    
+    className={`rounded-full px-2.5 py-1 text-xs font-medium ${positif ? "bg-[#10261f] text-positif" : "bg-secondary text-primary"}`}    
     >
     {children}    
     </span>  
