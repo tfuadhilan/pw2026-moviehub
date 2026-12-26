@@ -1,14 +1,38 @@
 import { KartuFilm } from "@/components/film/kartu-film";
 
-// Daftar kartu film: 2 kolom di HP, 4 di tablet, 6 di desktop.
-export function GridFilm({ film }) {
-  if (film.length === 0) {
-    return <p className="text-muted-foreground">Belum ada film.</p>;
-  }
+export const kelasGrid = "grid grid-cols-2 gap-4 md:grid-cols-4";
+
+// Daftar kartu film: 2 kolom di HP, 4 di tablet dan desktop.
+export function GridFilm({
+  film,
+  bernomor = false,
+  pertamaLebar = false,
+  rasio,
+}) {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6">
-      {film.map((f) => (
-        <KartuFilm key={f.id} film={f} />
+    <div className={kelasGrid}>
+      {film.map((f, i) => (
+        <KartuFilm
+          key={f.id}
+          film={f}
+          nomor={bernomor ? i + 1 : undefined}
+          lebar={pertamaLebar && i === 0}
+          rasio={rasio}
+        />
+      ))}
+    </div>
+  );
+}
+
+// Kotak abu-abu berkedip selama film dimuat.
+export function KerangkaGrid({ jumlah = 8 }) {
+  return (
+    <div className={kelasGrid} aria-hidden="true">
+      {Array.from({ length: jumlah }, (_, i) => (
+        <div
+          key={i}
+          className="aspect-[13/14] animate-pulse rounded-xl bg-card"
+        />
       ))}
     </div>
   );
