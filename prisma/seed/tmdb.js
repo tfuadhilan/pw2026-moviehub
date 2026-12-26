@@ -52,6 +52,8 @@ export async function imporTmdb(prisma) {
         d.videos.results.find(
           (v) => v.site === "YouTube" && v.type === "Trailer",
         )?.key ?? null,
+      sutradara: d.credits.crew.find((c) => c.job === "Director")?.name ?? null,
+      tanggalRilis: d.release_date ? new Date(d.release_date) : null,
     };
     const film = await prisma.film.upsert({
       where: { slug: slug(d.title) },
@@ -66,7 +68,7 @@ export async function imporTmdb(prisma) {
         genreId: genre.id,
       },
     });
-    for (const [urutan, a] of d.credits.cast.slice(0, 3).entries()) {
+    for (const [urutan, a] of d.credits.cast.slice(0, 6).entries()) {
       const pemeran = await prisma.pemeran.upsert({
         where: { slug: slug(a.name) },
         update: { tmdbId: a.id, fotoUrl: gambarTmdb(a.profile_path, "w185") },
