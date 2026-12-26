@@ -24,6 +24,7 @@ model User {
   sessions      Session[]
   accounts      Account[]
   watchlist     Watchlist[]
+  ulasan        Ulasan[]
 
   @@unique([email])
   @@map("user")
@@ -94,26 +95,29 @@ model Genre {
 }
 
 model Film {
-  id          Int        @id @default(autoincrement())
-  tmdbId      Int?       @unique
-  judul       String
-  slug        String     @unique
-  sinopsis    String
-  tahun       Int
-  durasiMenit Int
-  ratingTmdb  Float?
-  posterUrl   String?
-  posterPath  String?
-  backdropUrl String?
-  trailerKey  String?
-  status      StatusFilm @default(DRAFT)
-  genreId     Int
-  genre       Genre      @relation(fields: [genreId], references: [id], onDelete: Restrict)
-  peran       Peran[]
-  watchlist   Watchlist[]
-  koleksi     KoleksiFilm[]
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  id           Int        @id @default(autoincrement())
+  tmdbId       Int?       @unique
+  judul        String
+  slug         String     @unique
+  sinopsis     String
+  tahun        Int
+  durasiMenit  Int
+  ratingTmdb   Float?
+  posterUrl    String?
+  posterPath   String?
+  backdropUrl  String?
+  trailerKey   String?
+  sutradara    String?
+  tanggalRilis DateTime?
+  status       StatusFilm @default(DRAFT)
+  genreId      Int
+  genre        Genre      @relation(fields: [genreId], references: [id], onDelete: Restrict)
+  peran        Peran[]
+  watchlist    Watchlist[]
+  koleksi      KoleksiFilm[]
+  ulasan       Ulasan[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 
   @@index([genreId])
 }
@@ -170,5 +174,21 @@ model KoleksiFilm {
   film      Film    @relation(fields: [filmId], references: [id], onDelete: Cascade)
 
   @@id([koleksiId, filmId])
+  @@index([filmId])
+}
+
+// Ulasan dan rating 1 sampai 5. Satu user hanya boleh satu ulasan per film.
+model Ulasan {
+  id        Int      @id @default(autoincrement())
+  rating    Int
+  isi       String
+  userId    String
+  filmId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  film      Film     @relation(fields: [filmId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, filmId])
   @@index([filmId])
 }
