@@ -129,6 +129,17 @@ function PemeranFilm({ peran }) {
   );
 }
 
+// Judul tab browser mengikuti judul film.
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const film = await ambilFilmBySlug(slug);
+  if (!film) return { title: "Film not found | MovieHub" };
+  return {
+    title: `${film.judul} (${film.tahun}) | MovieHub`,
+    description: film.sinopsis.slice(0, 150),
+  };
+}
+
 async function DetailFilm({ params }) {
   const { slug } = await params;
   const film = await ambilFilmBySlug(slug);

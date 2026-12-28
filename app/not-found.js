@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { KepalaHalaman } from "@/components/umum/kepala-halaman";
+import { KerangkaPublik } from "@/components/layout/kerangka-publik";
 import { KartuPesan } from "@/components/umum/kartu-pesan";
 
 export const metadata = { title: "Page not found | MovieHub" };
@@ -9,7 +10,7 @@ export const metadata = { title: "Page not found | MovieHub" };
 // Tampil untuk semua alamat yang tidak ada.
 export default function TidakDitemukan() {
   return (
-    <main className="flex-1">
+    <KerangkaPublik>
       <KepalaHalaman
         label="Error / 404"
         judul="404"
@@ -29,6 +30,6 @@ export default function TidakDitemukan() {
           </Link>
         </KartuPesan>
       </div>
-    </main>
+    </KerangkaPublik>
   );
 }
