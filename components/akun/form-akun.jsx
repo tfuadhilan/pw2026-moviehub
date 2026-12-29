@@ -37,6 +37,14 @@ export function FormAkun({ mode }) {
     router.refresh();
   }
 
+    // Login Google membuka halaman Google, lalu kembali ke beranda.
+  async function masukGoogle() {
+    setPesan("");
+    const { error } = await authClient.signIn.social({ provider: "google", callbackURL: "/" });
+    if (error) setPesan(error.message ?? "Google sign-in isn’t available yet.");
+  }
+
+
   return (
     <div className="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-border bg-card p-6">
       <div>
@@ -45,6 +53,20 @@ export function FormAkun({ mode }) {
           {daftar ? "Start your own private cinema archive." : "Your next great film is waiting."}
         </p>
       </div>
+
+          <Button
+        type="button"
+        variant="outline"
+        size="besar"
+        onClick={masukGoogle}
+        className="bg-foreground text-background hover:bg-foreground/90 hover:text-background dark:bg-foreground"
+      >
+        {daftar ? "Sign up with Google" : "Continue with Google"}
+      </Button>
+      <p className="flex items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+        or with email
+      </p>
+
       <form onSubmit={kirim} className="flex flex-col gap-4">
         {daftar && <Isian label="Full name" name="nama" required autoComplete="name" placeholder="Your name" />}
         <Isian label="Email address" name="email" type="email" required autoComplete="email" placeholder="you@example.com" />
