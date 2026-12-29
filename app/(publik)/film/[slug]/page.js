@@ -12,6 +12,7 @@ import {
 } from "@/lib/format";
 import { buttonVariants } from "@/components/ui/button";
 import { FilmTerkait } from "@/components/film/film-terkait";
+import { BagianUlasan } from "@/components/ulasan/bagian-ulasan";
 
 function KepalaFilm({ film }) {
   return (
@@ -152,6 +153,12 @@ async function DetailFilm({ params }) {
       <div className="wadah flex flex-col gap-12 py-8">
         <InfoFilm film={film} />
         <PemeranFilm peran={film.peran} />
+        <Suspense
+          fallback={<div className="h-40 animate-pulse rounded-2xl bg-card" />}
+        >
+          <BagianUlasan filmId={film.id} judul={film.judul} />
+        </Suspense>
+
         <FilmTerkait
           judul="Related films"
           film={terkait}
