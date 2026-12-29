@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { StatusWatchlist } from "@/components/watchlist/status-watchlist";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Play } from "lucide-react";
 import { ambilFilmBySlug, ambilFilmTerkait } from "@/lib/film";
@@ -48,6 +49,9 @@ function KepalaFilm({ film }) {
           >
             <Play className="fill-current" /> Watch trailer
           </Link>
+          <Suspense>
+            <StatusWatchlist filmId={film.id} judul={film.judul} size="besar" />
+          </Suspense>
         </div>
       </div>
     </section>
