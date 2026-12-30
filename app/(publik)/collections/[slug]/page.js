@@ -7,6 +7,7 @@ import { ambilKoleksiBySlug, latarKoleksi } from "@/lib/koleksi";
 import { tulisMeta } from "@/lib/format";
 import { buttonVariants } from "@/components/ui/button";
 import { Spanduk } from "@/components/film/bagian-beranda";
+import { StatusWatchlist } from "@/components/watchlist/status-watchlist";
 
 function KartuProgram({ film, nomor }) {
   const gambar = film.backdropUrl ?? film.posterUrl;
@@ -22,6 +23,9 @@ function KartuProgram({ film, nomor }) {
         <Link href={`/film/${film.slug}`} className={buttonVariants({ variant: "outline" })}>
           <ArrowRight /> Details
         </Link>
+        <Suspense>
+          <StatusWatchlist filmId={film.id} judul={film.judul} />
+        </Suspense>
       </div>
     </li>
   );
