@@ -9,6 +9,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { KepalaHalaman } from "@/components/umum/kepala-halaman";
 import { KartuPesan } from "@/components/umum/kartu-pesan";
 import { TombolHapusWatchlist } from "@/components/watchlist/tombol-hapus-watchlist";
+import { RekomendasiGemini } from "@/components/watchlist/rekomendasi-gemini";
 
 export const metadata = { title: "Watchlist | MovieHub" };
 
@@ -65,6 +66,7 @@ async function IsiWatchlist() {
     <>
       <KepalaHalaman label={label} judul="Watchlist" keterangan={`${isi.length} ${isi.length === 1 ? "film" : "films"} saved · only you can see this list`} />
       <div className="wadah flex flex-col gap-8 py-6">
+        <RekomendasiGemini />
         <section className="flex flex-col gap-4">
           <h2 className="text-xl font-semibold">Saved films</h2>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 lg:grid-cols-5">
