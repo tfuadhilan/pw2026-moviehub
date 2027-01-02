@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# MovieHub
 
-## Getting Started
+Katalog film dengan trailer, ulasan, watchlist, dan koleksi kurasi. Tugas besar Pemrograman Web 2026, Kelompok 1.
 
-First, run the development server:
+- **Aplikasi live:** https://pw2026-moviehub.vercel.app
+- **Repositori:** https://github.com/tfuadhilan/pw2026-moviehub
 
-```bash
+## Anggota dan pembagian tugas
+
+| Nama | NIM | GitHub | Tugas utama |
+| --- | --- | --- | --- |
+| Tanwirul Fuadhilan (ketua) | 243040021 | tfuadhilan | Akun, role, profil, layout, deploy, login Google, email selamat datang |
+| Nazriel | 243040026 | NazrielBintang | Katalog publik, detail film, trailer, halaman About, Vitest, Playwright |
+| Nanas | 243040130 | nandaasyblla | Dashboard admin, CRUD film, genre, pemeran, upload poster |
+| Andika |243040034 | AndhikaAshari | Watchlist, koleksi kurasi, rekomendasi Gemini |
+| Lestari | 243040044 | lestari1202 | Ulasan dan rating, trending, impor TMDB, laporan PDF |
+
+## Akun demo
+
+| Peran | Email | Kata sandi |
+| --- | --- | --- |
+| Admin | admin@moviehub.test | AdminDemo123 |
+| User | user@moviehub.test | UserDemo123 |
+
+## Fitur
+
+- Katalog film dengan pencarian langsung dan filter genre, halaman detail, dan trailer.
+- Daftar, masuk, dan login Google dengan Better Auth. Role admin dan user.
+- Dashboard admin: ringkasan, CRUD film, genre, pemeran, koleksi, dan moderasi ulasan.
+- REST API dengan validasi Zod, pagination, dan kode status 200, 201, 400, 401, 403, 404.
+- Watchlist, ulasan dan rating, koleksi kurasi, dan halaman trending dari TMDB.
+
+## Fitur bonus
+
+| Bonus | Lokasi kode |
+| --- | --- |
+| Login Google | lib/auth.js, components/akun/form-akun.jsx |
+| Email selamat datang (Resend) | lib/email.js, lib/auth.js |
+| Unit test (Vitest) | tests/ |
+| End-to-end test (Playwright) | e2e/ |
+| Upload poster ke Supabase Storage | lib/storage.js, app/api/upload/route.js |
+| Rekomendasi AI (Gemini) | lib/gemini.js, app/api/rekomendasi/route.js |
+| Laporan PDF | lib/pdf/laporan.jsx, app/api/laporan/route.js |
+
+## Teknologi
+
+Next.js 16 (App Router), React 19, Prisma 7, PostgreSQL (Supabase), Better Auth, Tailwind CSS 4, shadcn/ui, Zod, TMDB API.
+
+## Menjalankan di laptop
+
+Salin .env.example menjadi .env dan isi semua nilainya. Lalu jalankan perintah ini dan buka http://localhost:3000.
+
+```
+npm ci
+npx prisma migrate deploy
+npm run db:seed
+npx tsx prisma/seed/tmdb.js
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Perintah lain: `npm run lint`, `npm test` (Vitest), `npm run test:e2e` (Playwright).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## ERD
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+[isi]
 
-## Learn More
+## AI Log
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Anggota | Alat | Dipakai untuk | Yang dicek sendiri |
+| --- | --- | --- | --- |
+| Tanwirul | Claude | Panduan langkah dan kode halaman profil, akun demo, login Google, email selamat datang, dan README | Lint, build, dan tes di browser |
+| Nazriel | [isi] | [isi] | [isi] |
+| Nanas | [isi] | [isi] | [isi] |
+| Andika | [isi] | [isi] | [isi] |
+| Lestari | [isi] | [isi] | [isi] |
