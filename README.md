@@ -70,6 +70,6 @@ Perintah lain: `npm run lint`, `npm test` (Vitest), `npm run test:e2e` (Playwrig
 | --- | --- | --- | --- |
 | Tanwirul | Claude | Panduan langkah dan kode halaman profil, akun demo, login Google, email selamat datang, dan README | Lint, build, dan tes di browser |
 | Nazriel | [isi] | [isi] | [isi] |
-| Nanas | [isi] | [isi] | [isi] |
+| Nanas | Claude | Panduan cara tes API di Postman, mengatasi error Tailwind, dan membuat ERD | tes di browser |
 | Andika | [isi] | [isi] | [isi] |
 | Lestari | [isi] | [isi] | [isi] |
